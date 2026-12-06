@@ -1,0 +1,201 @@
+/* SENTINEL AI - Cyber Intelligence Spam Detection Command Center */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+    --bg-primary: #090d16;
+    --bg-card: #111827;
+    --bg-card-hover: #162033;
+    --border-subtle: rgba(148, 163, 184, 0.16);
+    --border-cyan: rgba(0, 229, 255, 0.28);
+    --accent-cyan: #00e5ff;
+    --accent-violet: #8b5cf6;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --spam-color: #ff4d4f;
+    --spam-bg: rgba(255, 77, 79, 0.10);
+    --ham-color: #10b981;
+    --ham-bg: rgba(16, 185, 129, 0.10);
+    --uncertain-color: #f59e0b;
+    --uncertain-bg: rgba(245, 158, 11, 0.10);
+}
+
+html, body, [class*="css"] {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.stApp {
+    background: radial-gradient(circle at top right, rgba(139, 92, 246, 0.10), transparent 38%),
+                radial-gradient(circle at top left, rgba(0, 229, 255, 0.08), transparent 34%),
+                var(--bg-primary);
+    color: var(--text-primary);
+}
+
+/* Sidebar styling */
+section[data-testid="stSidebar"] {
+    background: #0b1120;
+    border-right: 1px solid var(--border-subtle);
+}
+
+/* Hero Banner */
+.sentinel-hero {
+    background: linear-gradient(135deg, rgba(17, 24, 39, 0.96), rgba(15, 23, 42, 0.92));
+    border: 1px solid var(--border-cyan);
+    border-radius: 16px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.sentinel-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-cyan);
+    background: rgba(0, 229, 255, 0.10);
+    border: 1px solid rgba(0, 229, 255, 0.32);
+    border-radius: 999px;
+    padding: 0.25rem 0.75rem;
+    margin-bottom: 0.6rem;
+}
+
+.sentinel-title {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0;
+    background: linear-gradient(90deg, #f8fafc 0%, #00e5ff 60%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.sentinel-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+    margin-top: 0.35rem;
+    margin-bottom: 0;
+}
+
+/* Metric Cards */
+.metric-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 1rem 1.15rem;
+    transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+.metric-card:hover {
+    border-color: var(--border-cyan);
+    transform: translateY(-1px);
+}
+
+.metric-label {
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+    margin-bottom: 0.35rem;
+}
+
+.metric-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.metric-sub {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    margin-top: 0.25rem;
+}
+
+/* Prediction Result Cards */
+.result-card {
+    border-radius: 16px;
+    padding: 1.35rem 1.5rem;
+    margin-top: 0.75rem;
+    margin-bottom: 1rem;
+    border: 1px solid;
+}
+
+.result-spam {
+    background: linear-gradient(135deg, rgba(255, 77, 79, 0.14), rgba(255, 122, 69, 0.08));
+    border-color: rgba(255, 77, 79, 0.55);
+}
+
+.result-ham {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(0, 229, 255, 0.08));
+    border-color: rgba(0, 229, 255, 0.50);
+}
+
+.result-uncertain {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(251, 191, 36, 0.07));
+    border-color: rgba(245, 158, 11, 0.55);
+}
+
+.result-verdict {
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    margin: 0;
+}
+
+.result-caption {
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    margin-top: 0.3rem;
+}
+
+/* Indicator Chips */
+.indicator-card {
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 0.8rem 1rem;
+    margin-bottom: 0.6rem;
+}
+
+.sev-high {
+    color: #fca5a5;
+    border-left: 3px solid #ef4444;
+}
+
+.sev-medium {
+    color: #fcd34d;
+    border-left: 3px solid #f59e0b;
+}
+
+.sev-low {
+    color: #93c5fd;
+    border-left: 3px solid #3b82f6;
+}
+
+/* Status Pill */
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid;
+}
+
+.status-online {
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(16, 185, 129, 0.4);
+}
+
+.status-offline {
+    color: #fbbf24;
+    background: rgba(245, 158, 11, 0.12);
+    border-color: rgba(245, 158, 11, 0.4);
+}
