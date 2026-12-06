@@ -23,15 +23,14 @@ data/*.zip
 data/SMSSpamCollection
 !data/.gitkeep
 
-# Trained model binaries & artifacts
-models/*.pt
-models/*.pth
+# Trained model binaries & artifacts (keep production inference artifacts for cloud deployment)
 models/*.h5
 models/*.keras
 models/*.pkl
-models/tokenizer.json
-models/model_metadata.json
 models/saved/
+!models/sentinel_lstm.pt
+!models/tokenizer.json
+!models/model_metadata.json
 
 # SQLite databases & user history
 database/*.db

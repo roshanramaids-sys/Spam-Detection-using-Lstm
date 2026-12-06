@@ -1,0 +1,325 @@
+{
+  "model_version": "sentinel-bilstm-v1.0",
+  "framework": "PyTorch 2.15.0+cpu",
+  "training_date": "2026-12-06T13:03:13+00:00",
+  "dataset_source": "UCI SMS Spam Collection Dataset (v1)",
+  "dataset_limitations": "Trained on the public UCI SMS Spam Collection (short English SMS messages). Long-form emails, non-English text, or novel phishing domains outside the SMS distribution may exhibit lower confidence and require human review.",
+  "dataset_stats": {
+    "total_raw_rows": 5574,
+    "invalid_rows_removed": 0,
+    "duplicate_rows_removed": 414,
+    "total_clean_rows": 5160,
+    "spam_count": 642,
+    "ham_count": 4518,
+    "train_samples": 3508,
+    "val_samples": 620,
+    "test_samples": 1032
+  },
+  "vocabulary_size": 6560,
+  "max_seq_length": 128,
+  "top_tokens": [
+    [
+      ".",
+      6656
+    ],
+    [
+      "i",
+      1929
+    ],
+    [
+      "to",
+      1409
+    ],
+    [
+      "you",
+      1406
+    ],
+    [
+      ",",
+      1132
+    ],
+    [
+      "?",
+      992
+    ],
+    [
+      "!",
+      860
+    ],
+    [
+      "a",
+      854
+    ],
+    [
+      "the",
+      844
+    ],
+    [
+      "u",
+      732
+    ],
+    [
+      "and",
+      644
+    ],
+    [
+      "in",
+      573
+    ],
+    [
+      "is",
+      532
+    ],
+    [
+      "me",
+      513
+    ],
+    [
+      "it",
+      499
+    ],
+    [
+      "my",
+      463
+    ],
+    [
+      ";",
+      447
+    ],
+    [
+      "for",
+      436
+    ],
+    [
+      ":",
+      416
+    ],
+    [
+      "your",
+      414
+    ],
+    [
+      "of",
+      383
+    ],
+    [
+      "that",
+      382
+    ],
+    [
+      "s",
+      376
+    ],
+    [
+      "have",
+      354
+    ],
+    [
+      "call",
+      329
+    ]
+  ],
+  "architecture": {
+    "type": "Bidirectional LSTM + Masked Mean/Max Pooling + Dense",
+    "embedding_dim": 64,
+    "hidden_dim": 64,
+    "num_layers": 2,
+    "bidirectional": true,
+    "dropout": 0.35,
+    "total_parameters": 602241,
+    "pos_weight_applied": 5.0
+  },
+  "test_metrics": {
+    "accuracy": 0.9816,
+    "precision": 0.936,
+    "recall": 0.9141,
+    "f1_score": 0.9249,
+    "roc_auc": 0.98,
+    "confusion_matrix": [
+      [
+        896,
+        8
+      ],
+      [
+        11,
+        117
+      ]
+    ],
+    "roc_curve": {
+      "fpr": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0011,
+        0.0011,
+        0.0022,
+        0.0022,
+        0.0055,
+        0.0055,
+        0.0066,
+        0.0066,
+        0.0077,
+        0.0077,
+        0.0088,
+        0.0088,
+        0.0144,
+        0.0144,
+        0.0166,
+        0.0166,
+        0.0199,
+        0.0199,
+        0.0885,
+        0.0885,
+        0.1272,
+        0.1272,
+        0.167,
+        0.167,
+        0.3518,
+        0.3518,
+        0.3827,
+        0.3827,
+        0.6482,
+        0.6482,
+        0.6969,
+        0.6969,
+        1.0
+      ],
+      "tpr": [
+        0.0,
+        0.0078,
+        0.1875,
+        0.2031,
+        0.2188,
+        0.2344,
+        0.4141,
+        0.4297,
+        0.8438,
+        0.8438,
+        0.8672,
+        0.8672,
+        0.8828,
+        0.8828,
+        0.8906,
+        0.8906,
+        0.8984,
+        0.8984,
+        0.9062,
+        0.9062,
+        0.9219,
+        0.9219,
+        0.9297,
+        0.9297,
+        0.9375,
+        0.9375,
+        0.9453,
+        0.9453,
+        0.9531,
+        0.9531,
+        0.9609,
+        0.9609,
+        0.9688,
+        0.9688,
+        0.9766,
+        0.9766,
+        0.9844,
+        0.9844,
+        0.9922,
+        0.9922,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "training_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.7294,
+      "val_loss": 0.3127,
+      "train_acc": 0.8461,
+      "val_acc": 0.9435
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.3173,
+      "val_loss": 0.186,
+      "train_acc": 0.937,
+      "val_acc": 0.9694
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.2252,
+      "val_loss": 0.177,
+      "train_acc": 0.9584,
+      "val_acc": 0.979
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.2097,
+      "val_loss": 0.1266,
+      "train_acc": 0.9666,
+      "val_acc": 0.9774
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.153,
+      "val_loss": 0.1232,
+      "train_acc": 0.9783,
+      "val_acc": 0.9855
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.1724,
+      "val_loss": 0.1064,
+      "train_acc": 0.9746,
+      "val_acc": 0.9887
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.1338,
+      "val_loss": 0.1283,
+      "train_acc": 0.9809,
+      "val_acc": 0.9823
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.0924,
+      "val_loss": 0.115,
+      "train_acc": 0.9855,
+      "val_acc": 0.9871
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.0625,
+      "val_loss": 0.1739,
+      "train_acc": 0.9926,
+      "val_acc": 0.9871
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.0511,
+      "val_loss": 0.1597,
+      "train_acc": 0.9917,
+      "val_acc": 0.9855
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.0478,
+      "val_loss": 0.162,
+      "train_acc": 0.9934,
+      "val_acc": 0.9855
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.0298,
+      "val_loss": 0.176,
+      "train_acc": 0.9952,
+      "val_acc": 0.9871
+    }
+  ]
+}
